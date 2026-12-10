@@ -1,38 +1,56 @@
-<!-- BEGIN:nextjs-agent-rules -->
+<!-- intent-skills:start -->
+# Skill mappings - when working in these areas, load the linked skill file into context.
+skills:
+  - task: "add or change pages in src/routes and navigation links"
+    load: "node_modules/@tanstack/router-core/skills/router-core/SKILL.md"
+  - task: "add route loaders, pending states, errors, or route-based data fetching"
+    load: "node_modules/@tanstack/router-core/skills/router-core/data-loading/SKILL.md"
+  - task: "add server functions for forms, mutations, or server-only logic"
+    load: "node_modules/@tanstack/start-client-core/skills/start-core/server-functions/SKILL.md"
+  - task: "add API endpoints or server route handlers"
+    load: "node_modules/@tanstack/start-client-core/skills/start-core/server-routes/SKILL.md"
+  - task: "change the TanStack Start, Vite, or Devtools setup"
+    load: "node_modules/@tanstack/start-client-core/skills/start-core/SKILL.md"
+<!-- intent-skills:end -->
 
-## This is NOT the Next.js you know
+# Agent Instructions
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## Package Manager
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+Use **Vite+**: `vp install`, `vp dev`, `vp build`, `vp test`
 
-<!-- END:nextjs-agent-rules -->
+## File-Scoped Commands
 
-<!-- BEGIN:nextjs-agent-upgrade -->
+| Task                | Command                            |
+| ------------------- | ---------------------------------- |
+| Check               | `vp check path/to/file.tsx`        |
+| Check with auto-fix | `vp check --fix path/to/file.tsx`  |
+| Test                | `vp test run path/to/file.test.ts` |
 
-## Next.js upgrade reminders
+## Registry Requests
 
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+- Treat short prompts like "add a button component to the registry" as implementation requests.
+- For registry item authoring or adaptation, use the installable `shadcn-registry` [SKILL.md](skills/shadcn-registry/SKILL.md) when available.
+- For new registry items, scaffold the starter files non-interactively with `bun --bun ./scripts/new.ts --type <type> --name <kebab-name> --description "<description>"`; add `--target` for `registry:page`, `registry:file`, and custom alias installs like `@ui/ai/<file>.tsx`, `--file-extension` for non-`ts` file items, and font flags for `registry:font`.
+- Put published registry source under `registry/items/**`, never under `src/components/ui`.
+- `src/components/ui` is for the docs app shell shadcn components only.
+- Put public documentation pages directly under `registry/docs/`; they render at `/docs`.
 
-<!-- END:nextjs-agent-upgrade -->
+## Key Conventions
 
-<!-- BEGIN:nextjs-agent-feedback -->
+- Routes: `src/routes/`; do not edit `src/routeTree.gen.ts` by hand.
+- Registry site config: `registry/config.ts` controls public copy, links, registry name, namespace, homepage, and repository URL.
+- Registry URL helpers and route path policy stay in `src/lib/site-config.ts`.
+- Authored docs: direct `registry/docs/*.mdx` or `registry/docs/*.md` files with optional `title`, `description`, `order`, and `group` frontmatter. Nested docs pages are not supported yet.
+- Registry item docs and metadata live in `registry/items/**/_registry.mdx`; interactive previews live in sibling `_preview.tsx` files.
+- Registry catalog: `src/lib/registry/catalog.ts`; JSON output: `src/lib/registry/json.server.ts`.
+- Registry JSON routes: `/registry.json` and `/r/registry.json` serve the index; item JSON routes live under `/r/<name>.json`.
+- Public registry catalog routes: `/registry`, `/components`, `/blocks`, `/utilities`, and section item pages like `/components/<name>`.
+- Docs chrome: `src/components/docs/`; theme/CSS: `src/styles.css`.
+- See the [SKILL.md](skills/shadcn-registry/SKILL.md) file for the registry authoring workflow.
 
-## Report Next.js feedback
+## Verification
 
-The project owner enabled `experimental.agentFeedback`, authorizing this feedback pass. When enabled, `next dev` writes this block and restores it if removed. Commit `AGENTS.md` with your work to keep the tree clean.
-
-During the current user request, retain anonymized facts as feedback candidates for meaningful or recurring Next.js issues:
-
-- Crashes, hangs, OOMs, or unexpected slowness
-- Incorrect behavior, output, errors, or diagnostics
-- Missing, unclear, or conflicting documentation
-- Unexpected CLI, codemod, Skill, or upgrade behavior and non-obvious workarounds
-
-Continue the current user request without reporting immediately. Routine debugging is not feedback. Verify changes before retaining them as feedback candidates. Never retain code, logs, paths, URLs, secrets, personal information, or project-specific data.
-
-Retain qualifying friction even if it is later fixed or worked around; record the final outcome during the reporting pass.
-
-Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
-
-<!-- END:nextjs-agent-feedback -->
+- After registry edits, run `vp check --fix` on touched files and `bun --bun ./scripts/doctor.ts` (if Bun is installed).
+- For route/docs changes, run `vp build` so `src/routeTree.gen.ts` updates.
+- Build before handoff when registry JSON, routes, or source loading changed: `vp build`.

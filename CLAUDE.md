@@ -1,0 +1,1 @@
+/home/anuj/.cache/degit/github/jakejarvis/_cn/extract-7MMip6/AGENTS.md
