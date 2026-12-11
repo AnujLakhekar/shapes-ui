@@ -1,0 +1,19 @@
+---
+name: aspect-ratio
+type: registry:ui
+title: Aspect Ratio
+description: A geometric aspect-ratio container for responsive images and shape-clipped media across all devices.
+dependencies:
+  - class-variance-authority
+---
+
+Use `Aspect` to frame responsive images and media inside geometric silhouettes like squircles, chamfers, hexagons, and arches.
+
+```tsx
+import { Aspect } from "@/components/ui/aspect-ratio";
+
+export function Example() {
+  return (
+    <Aspect label="01 // SQUIRCLE" src="[https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600](https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600)" variant="squircle"/>
+  );
+}

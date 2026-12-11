@@ -1,8 +1,8 @@
 export const registryConfig = {
-  name: "_cn",
-  registryName: "_cn",
-  namespace: "@underscore-cn",
-  description: "A TanStack Start template for publishing a shadcn-compatible registry.",
-  homepage: "https://anujlakhekar.is-a.dev",
+  name: "shapes-ui",
+  registryName: "shapes-ui",
+  namespace: "@shapes",
+  description: "shapes ui provide you ui components that are wired in diffrent diagrams.",
+  homepage: "https://shapes-ui.vercel.app",
   repositoryUrl: "https://github.com/AnujLakhekar/shapes-ui",
 } as const;

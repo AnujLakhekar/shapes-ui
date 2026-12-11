@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "shadcn-registry": {
+      "commit": "4e812486e607a09c9e4e06c2860a6369d0ab6e7a",
+      "computedHash": "d5c9ed7ee043bcc545aae2ca0a429b552bab3139dc0cb3573a87fc15774d7afb",
+      "skillPath": "skills/shadcn-registry/SKILL.md",
+      "source": "jakejarvis/_cn",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

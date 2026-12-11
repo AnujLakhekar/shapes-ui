@@ -141,6 +141,10 @@
   }
 }
 
+*::-webkit-scrollbar {
+  display: none;
+}
+
 @layer components {
   /* Restore hand cursor on interactive elements */
   /* https://ui.shadcn.com/docs/components/radix/button#cursor */
