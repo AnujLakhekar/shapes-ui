@@ -1,0 +1,37 @@
+---
+name: alert-dialog
+type: registry:ui
+title: Alert Dialog
+description: A modal confirmation dialog framed in chamfered, squircle, or sharp geometric silhouettes.
+dependencies:
+  - "@base-ui/react"
+  - class-variance-authority
+localRegistryDependencies:
+  - button
+---
+
+A modal dialog that interrupts the user with important content and expects a response.
+
+```tsx
+import { AlertDialog } from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+
+export function Example() {
+  return (
+    <AlertDialog>
+      <AlertDialog.Trigger render={<Button variant="outline">Open Dialog</Button>} />
+      <AlertDialog.Content shape="chamfer">
+        <AlertDialog.Header>
+          <AlertDialog.Title>Confirm Action</AlertDialog.Title>
+          <AlertDialog.Description>
+            This action cannot be undone.
+          </AlertDialog.Description>
+        </AlertDialog.Header>
+        <AlertDialog.Footer>
+          <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+          <AlertDialog.Action>Continue</AlertDialog.Action>
+        </AlertDialog.Footer>
+      </AlertDialog.Content>
+    </AlertDialog>
+  );
+}

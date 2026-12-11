@@ -1,11 +1,31 @@
 ---
 title: Theming
-description: Customize the docs shell and published components with your own design tokens.
+description: Customize shapes-ui colors, surfaces, and geometric silhouettes with Tailwind CSS.
 order: 5
 ---
 
-The docs app uses the local shadcn configuration in `components.json` and the global theme in `src/styles.css`.
+Every component in **shapes-ui** is copied directly into your `components/ui/` folder and styled with standard Tailwind CSS classes and semantic `shadcn/ui` tokens (`background`, `foreground`, `muted`, `border`), making them straightforward to adapt to your app's palette.
 
-Published registry items are independent from the docs shell. Put installable component source in `registry/items/**`, and include any required CSS, dependencies, or registry dependencies in the item frontmatter.
+## Customizing Colors & Surfaces
 
-Use semantic tokens such as `background`, `foreground`, `primary`, `muted`, and `border` so installed components remain easy to customize.
+Pass Tailwind utility classes via `className` to override default surfaces, text colors, or padding on any primitive:
+
+```tsx
+import { Aspect } from "@/components/ui/aspect-ratio";
+import { Alert } from "@/components/ui/alert";
+
+export function BrandedExample() {
+  return (
+    <div className="grid gap-4">
+      <Aspect className="bg-zinc-950 text-amber-400" label="CUSTOM SURFACE" variant="squircle" />
+
+      <Alert className="bg-primary text-primary-foreground" shape="chamfer">
+        <Alert.Title>Themed Callout</Alert.Title>
+        <Alert.Description className="text-primary-foreground/80">
+          Inherits your project's primary design tokens automatically.
+        </Alert.Description>
+      </Alert>
+    </div>
+  );
+}
+```

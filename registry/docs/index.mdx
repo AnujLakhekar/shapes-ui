@@ -1,14 +1,32 @@
 ---
 title: Introduction
-description: Publish installable registry items with public docs from the same workspace.
-order: 0
+description: Geometric React components and clip-path primitives built for shadcn/ui.
+order: 1
 ---
 
-This registry publishes copy-and-paste components, blocks, hooks, files, themes, styles, fonts, bases, and universal items that can be installed with the shadcn CLI.
+**shapes-ui** is an open-source, `shadcn`-compatible React component registry focused on geometric UI primitives—bringing crisp silhouettes like squircles, chamfers, hexagons, tickets, and arches into your existing Tailwind CSS workflow.
 
-Use the docs in this section to set up the registry, customize the site, and publish your own items.
+Instead of wrapping a heavy runtime library or locking you into opaque styles, every component is copied directly into your project source code so you own the markup, variants, and clip-path geometry.
 
-<Callout title="Authoring model">
-  Registry docs live in `registry/docs`. Installable source lives in `registry/items`. You can
-  update any of these files freely (or completely delete them!)
-</Callout>
+## Core Principles
+
+- **Geometry-First Silhouettes:** Every primitive exposes explicit shape variants (`squircle`, `chamfer`, `hexagon`, `ticket`, `arch`, `circle`, and `square`) using modern CSS `clip-path` and `corner-shape` tokens.
+- **Zero Runtime Lock-In:** Components are built on Tailwind CSS and `class-variance-authority` (CVA) with full TypeScript types and React 19 compatibility.
+- **Compound & Single-Tag APIs:** Use concise single-tag props for quick layouts or compose sub-components (`Root`, `Media`, `Title`, `Description`) when you need granular control.
+- **Own Your Code:** Installed via the standard `shadcn` CLI directly into `components/ui/`, ready to customize or extend.
+
+## Prerequisites
+
+Before installing components from `@shapes`, make sure your project already has:
+
+1. **React 18+** (or React 19) with TypeScript configured.
+2. **Tailwind CSS** initialized in your project.
+3. **`shadcn/ui` utilities** (`@/lib/utils` with `clsx` and `tailwind-merge`).
+
+## Quick Start
+
+Install any component directly using the `shadcn` CLI without extra configuration:
+
+```sh
+npx shadcn@latest add [https://shapes-six-theta.vercel.app/r/aspect-ratio.json](https://shapes-six-theta.vercel.app/r/aspect-ratio.json)
+```

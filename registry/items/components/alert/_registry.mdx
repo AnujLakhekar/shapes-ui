@@ -1,0 +1,37 @@
+---
+name: alert
+type: registry:ui
+title: Alert
+description: Displays a geometric callout for user attention with chamfered, ticket, or squircle silhouettes.
+dependencies:
+  - class-variance-authority
+  - lucide-react
+---
+
+Displays a geometric callout for user attention.
+
+```tsx
+import { CheckCircle2Icon, InfoIcon } from "lucide-react";
+import { Alert } from "@/components/ui/alert";
+
+export function Demo() {
+  return (
+    <div className="grid gap-3">
+      <Alert shape="chamfer">
+        <CheckCircle2Icon/>
+        <Alert.Title>Deployment Complete</Alert.Title>
+        <Alert.Description>
+          Your component registry is live and ready for CLI installation.
+        </Alert.Description>
+      </Alert>
+
+      <Alert shape="ticket" variant="destructive">
+        <InfoIcon/>
+        <Alert.Title>Clipped Edges</Alert.Title>
+        <Alert.Description>
+          Chamfered and ticket shapes automatically disable outer borders.
+        </Alert.Description>
+      </Alert>
+    </div>
+  );
+}
